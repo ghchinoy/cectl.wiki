@@ -1,36 +1,55 @@
 ## Getting Help
 To see what commands are available, type cectl 
-You can also add --help after any command to see more information
-Remember, you can add --profile to any command to specify which environment/account profile to use.
+You can also add `--help` after any command to see more information
+Remember, you can add `--profile` to any command to specify which environment/account profile to use.
 
 ## Changing Profile/Environment/Account Targets
-cectl profiles set <profilename> will set the default profile to the profile indicated, that way, you don't have to add the --profile flag to every command when working with a particular account
+`cectl profiles set <profilename>` will set the default profile to the profile indicated, that way, you don't have to add the `--profile` flag to every command when working with a particular account
 
 ## Exporting an Element
-Use the convention <element_name>.element.json when exporting.
+Use the convention `<element_name>.element.json` when exporting.
+
 Example, exporting the "e-conomicv2" element:
-```$ cectl elements export e-conomicv2 > e-conomicv2.element.json```
+
+```
+$ cectl elements export e-conomicv2 > e-conomicv2.element.json
+```
 
 ## Exporting a Formula
-Use the convention `<formula_name>.formula.json` when exporting
+
+Use the convention `<formula_name>.formula.json` when exporting.
+
 Example, exporting a "mock endpoint" Formula (after obtaining the Formula ID with cectl formulas list):
-```$ cectl formulas details 31764 --json > mock_endpoint.formula.json```
+
+```
+$ cectl formulas details 31764 --json > mock_endpoint.formula.json
+```
 
 ## Importing a Formula
+
 The following is an example of importing a Formula json into the current account profile.
-```$ cectl formulas import mock_endpoint.formula.json```
+
+```
+$ cectl formulas import mock_endpoint.formula.json
+```
 
 ## Exporting a Common Resource Object
 
-Use the convention <cro_name>.cro.json when exporting
+Use the convention `<cro_name>.cro.json` when exporting.
+
 Example, exporting "myTicket" Common Resource Object (after obtaining the name with cectl resources list):
 
-```$ cectl resources definition myTicket --json > myTicket.cro.json```
+```
+$ cectl resources definition myTicket --json > myTicket.cro.json
+```
 
 ## How many Elements are OAuth ones?
+
 Using cectl plus our friend jq ...
 
-```$ cectl elements list --json | jq '.[]|.typeOauth' -r | sort | uniq -c
+```
+$ cectl elements list --json | jq '.[]|.typeOauth' -r | sort | uniq -c
+
  142 false
   26 true
 ```
@@ -39,7 +58,9 @@ Using cectl plus our friend jq ...
 Use cectl info
 Example output
 
-```$ cectl info --profile achievers-poc
+```
+$ cectl info --profile achievers-poc
+
 2018/01/20 12:55:08 Formula 19425 is malformed, no trigger present
 Formulas: 7
  18700  2 achievement sync
@@ -76,9 +97,12 @@ Users
 ## Exporting All Formulas, Resources
 
 It'd be great if there was a single command within cectl to do this.
+
 Until there's a built-in command, use a series of cectl commands, in a bash script, export_all. This is an example exporting a particular account:
 
-```$ ./export_all achievers-poc
+```bash
+$ ./export_all achievers-poc
+
 Exporting all ...
 Created ./formulas with 7 formulas
 Created ./resources with 2 cros
