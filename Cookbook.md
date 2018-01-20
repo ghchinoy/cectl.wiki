@@ -98,7 +98,7 @@ Users
 
 It'd be great if there was a single command within cectl to do this.
 
-Until there's a built-in command, use a series of cectl commands, in a bash script, export_all. This is an example exporting a particular account:
+Until there's a built-in command, use a series of cectl commands, in a bash script, [export_all](https://github.com/ghchinoy/cectl/tree/master/scripts). This is an example exporting a particular account:
 
 ```bash
 $ ./export_all achievers-poc
