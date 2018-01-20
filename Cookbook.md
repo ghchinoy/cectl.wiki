@@ -19,7 +19,7 @@ $ cectl elements export e-conomicv2 > e-conomicv2.element.json
 
 Use the convention `<formula_name>.formula.json` when exporting.
 
-Example, exporting a "mock endpoint" Formula (after obtaining the Formula ID with cectl formulas list):
+Example, exporting a "mock endpoint" Formula (after obtaining the Formula ID with `cectl formulas list`):
 
 ```
 $ cectl formulas details 31764 --json > mock_endpoint.formula.json
@@ -37,7 +37,7 @@ $ cectl formulas import mock_endpoint.formula.json
 
 Use the convention `<cro_name>.cro.json` when exporting.
 
-Example, exporting "myTicket" Common Resource Object (after obtaining the name with cectl resources list):
+Example, exporting "myTicket" Common Resource Object (after obtaining the name with `cectl resources list`):
 
 ```
 $ cectl resources definition myTicket --json > myTicket.cro.json
