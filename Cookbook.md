@@ -107,3 +107,7 @@ Exporting all ...
 Created ./formulas with 7 formulas
 Created ./resources with 2 cros
 ```
+
+## Test Element Instances
+
+`cectl instances test` will hit the `/ping` endpoint of each Element Instance and report the non-200 status code returning ones
