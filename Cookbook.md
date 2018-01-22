@@ -189,6 +189,7 @@ Created ./resources with 2 cros
 
   instances         Manage Instances of Elements on the Platform
     definitions     Show all definitions for this Instance
+    delete          Delete an Element Instance
     details         Details about an Instance
     docs            Output the OAI Specification documentation for the Element Instance
     list            List Instances on Platform
