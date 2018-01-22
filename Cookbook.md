@@ -15,7 +15,23 @@ Example, exporting the "e-conomicv2" element:
 $ cectl elements export e-conomicv2 > e-conomicv2.element.json
 ```
 
+## Importing an Element
+
+Import an Element json into a new environment
+
+```
+$ cectl elements import e-conomicv2.element.json --profile anotheraccount
+```
+
+## Deleting an Element Instance
+
+The `instances delete <elementInstanceId>` command will remove an Element Instance from the Platform.
+
+See the Element Instances available with `instances list`
+
 ## Exporting a Formula
+
+Use the `formula details` with the `--json` flag to export a Formula template
 
 Use the convention `<formula_name>.formula.json` when exporting.
 
@@ -33,7 +49,18 @@ The following is an example of importing a Formula json into the current account
 $ cectl formulas import mock_endpoint.formula.json
 ```
 
+## Delete a Formula Template
+
+The `cectl formulas delete <formulaId>` command removes a Formula template from the Platform
+
+## Delete a Formula Instance
+
+After obtaining a Formula Instance ID using `formulas instances <formulaId>` use `formula-instances delete <formulaInstanceId>` to delete it
+
+
 ## Exporting a Common Resource Object
+
+Use the `resources definition <name>` with the `--json` flag for exporting a resource.
 
 Use the convention `<cro_name>.cro.json` when exporting.
 
@@ -42,6 +69,18 @@ Example, exporting "myTicket" Common Resource Object (after obtaining the name w
 ```
 $ cectl resources definition myTicket --json > myTicket.cro.json
 ```
+
+## Importing a Common Resource Object
+
+Import a virtual data object 
+
+```
+$ cectl resources add myTicket myTicket.cro.json --profile anotheraccount
+```
+
+## Delete a Common Resource Object
+
+The `resources delete <name>` removes a resource from the Platform
 
 ## How many Elements are OAuth ones?
 
