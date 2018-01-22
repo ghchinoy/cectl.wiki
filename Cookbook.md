@@ -111,3 +111,68 @@ Created ./resources with 2 cros
 ## Test Element Instances
 
 `cectl instances test` will hit the `/ping` endpoint of each Element Instance and report the non-200 status code returning ones
+
+## What commands are available?
+
+```
+  elements          Manage Elements on the Platform
+    docs        Output the OAI Specification documentation for the Element
+    export      Export the Element JSON
+    instances   List the Instances of an Element
+    list        List Elements on the Platform
+    metadata    Display Metadata of an Element
+
+  executions        Manage Formula Instance Executions
+    cancel      Cancel a Formula Instance Execution by ID
+    details     Show details of a Formula Instance Execution by ID
+    list        list executions for instance id
+    retry       retry an execution
+
+  formula-instances Manage Formula Instances
+    create      creates an instance of a Formula, given a Formula ID
+    trigger     invoke a Formula Instance
+
+  formulas          Manage formulas on the platform
+    activate    Activate a Formula template
+    deactivate  Deactivate a Formula template
+    delete      Delete a specific Formula template
+    details     Output details of a Formula template
+    import      Imports a Formula to the platform
+    instances   List Instances associated with a specific Formula
+    list        lists available formulas on the plaform
+
+  help              Help about any command
+
+  hubs              Hub management
+    list        list available hubs
+
+  info              Information about this account
+
+  instances         Manage Instances of Elements on the Platform
+    definitions     Show all definitions for this Instance
+    details         Details about an Instance
+    docs            Output the OAI Specification documentation for the Element Instance
+    list            List Instances on Platform
+    operation       Show operation schema definition
+    test            Test Element Instances
+    transformations Show the transformations mapped to an Instance
+
+  jobs              Manage jobs on the platform
+    list        list jobs on platform
+
+  profiles          Manage profiles
+    add         add a new profile
+    list        lists available profiles
+    set         sets a profile to be the default profile
+
+  resources         Manage common resources
+    add         add a common resource
+    definition  detailed definition of a resource
+    delete      deletes common object resource
+    list        lists common object resources
+
+  users             Manage users on the platform
+    list        list the users on the platform
+    
+  version           version of cectl
+```
