@@ -219,3 +219,15 @@ Created ./resources with 2 cros
 ## Test Element Instances
 
 `cectl instances test` will hit the `/ping` endpoint of each Element Instance and report the non-200 status code returning ones
+
+Example
+
+```
+$ cectl instances test --profile staging
+Checking 15 instances
+73224 HubSpot CRM (Dev HubSpot) 400 Bad Request
+46906 Salesforce-clone Beta (Quickstart Salesforce) 401 Unauthorized
+66614 Salesforce Sales Cloud (Dev SFDC) 401 Unauthorized
+54992 Azure Data Lake (CE Azure Data Lake Instance) 503 Service Unavailable
+11/15 200
+```
