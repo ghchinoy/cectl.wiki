@@ -56,9 +56,9 @@
     set         sets a profile to be the default profile
 
   resources         Manage common resources
-    add         add a common resource
     definition  detailed definition of a resource
     delete      deletes common object resource
+    import      import a common resource
     list        lists common object resources
 
   users             Manage users on the platform
