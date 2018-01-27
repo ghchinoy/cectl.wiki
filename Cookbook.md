@@ -141,11 +141,13 @@ $ cectl resources definition myTicket --json > myTicket.cro.json
 
 ## Importing a Common Resource Object
 
-Import a virtual data object 
+Import a virtual data object by providing a name for the object and the path to the JSON for the object.
 
 ```
-$ cectl resources add myTicket myTicket.cro.json --profile anotheraccount
+$ cectl resources import myTicket myTicket.cro.json --profile anotheraccount
 ```
+
+The older format `resources add` is deprecated, but still available.
 
 ## Delete a Common Resource Object
 
@@ -153,7 +155,7 @@ The `resources delete <name>` removes a resource from the Platform
 
 ## How many Elements are OAuth ones?
 
-Using cectl plus our friend jq ...
+Using cectl plus our friend [jq](https://stedolan.github.io/jq/manual/) ...
 
 ```
 $ cectl elements list --json | jq '.[]|.typeOauth' -r | sort | uniq -c
@@ -163,7 +165,9 @@ $ cectl elements list --json | jq '.[]|.typeOauth' -r | sort | uniq -c
 ```
 
 ## What's in this account?
-Use cectl info
+
+Use `cectl info`
+
 Example output
 
 ```
@@ -206,7 +210,7 @@ Users
 
 It'd be great if there was a single command within cectl to do this... and now there is!
 
-`cectl molecules export` - this exports all the Formulas and Common Resource Objects
+`molecules export` - this exports all the Formulas and Common Resource Objects
 
 * `cectl molecules export resources` - only the Resources
 * `cectl molecules export formulas` - only the Formulas
@@ -228,12 +232,15 @@ Created ./resources with 2 cros
 
 ## Test Element Instances
 
-`cectl instances test` will hit the `/ping` endpoint of each Element Instance and report the non-200 status code returning ones
+`instances test` will hit the `/ping` endpoint of each Element Instance and report the non-200 status code returning ones, providing the Element Instance ID so that, if one chooses, they may do a `instances delete <id>` to remove the Instance
+
+Reference: [issue](https://github.com/ghchinoy/cectl/issues/1)
 
 Example
 
 ```
 $ cectl instances test --profile staging
+
 Checking 15 instances
 73224 HubSpot CRM (Dev HubSpot) 400 Bad Request
 46906 Salesforce-clone Beta (Quickstart Salesforce) 401 Unauthorized
