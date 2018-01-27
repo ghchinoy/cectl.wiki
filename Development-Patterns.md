@@ -4,7 +4,7 @@ Some notes on evolving development patterns
 ## Separation of command from implementation of command
 
 * the `cmd` package contains all the commands - these should just be CLI interface behavior (although there are still some that have CLI and implementation mixed in)
-* the `ce` package/library has all the implementations of calling CE Platform APIs as well as helper functions (including output helper functions)
+* the [`ce-go/ce`](https://github.com/ghchinoy/ce-go) package/library has all the implementations of calling CE Platform APIs as well as helper functions (including output helper functions)
 
 ## Creating a method to call a Platform API
 
