@@ -1,5 +1,9 @@
 
-## What commands are available?
+## What commands are available and how do I get help?
+
+To see what commands are available, type `cectl` by itself 
+You can also add `--help` after any command to see more information
+Remember, you can add `--profile` to any command to specify which environment/account profile to use.
 
 ```
   elements          Manage Elements on the Platform
@@ -67,11 +71,6 @@
   version           version of cectl
 ```
 
-## Getting Help
-To see what commands are available, type cectl 
-You can also add `--help` after any command to see more information
-Remember, you can add `--profile` to any command to specify which environment/account profile to use.
-
 ## Changing Profile/Environment/Account Targets
 `profiles set <profilename>` will set the default profile to the profile indicated, that way, you don't have to add the `--profile` flag to every command when working with a particular account
 
@@ -125,6 +124,16 @@ The `formulas delete <formulaId>` command removes a Formula template from the Pl
 ## Delete a Formula Instance
 
 After obtaining a Formula Instance ID using `formulas instances <formulaId>` use `formula-instances delete <formulaInstanceId>` to delete it
+
+## Trigger a Formula Instance
+
+You can trigger a manually triggered Formula with `cectl`
+
+* Obtain a Formula template's ID via `formulas list`
+* Find a Formula Instance from the list `formulas instances <formulaID>`
+* Trigger a Formula Instance with `formula-instances trigger <formulaInstanceID> [-data <string>]`
+
+Provide an optional JSON body as a string with the optional `-d` or `--data` flag; if left off, the trigger body default to `{}`
 
 
 ## Exporting a Common Resource Object
