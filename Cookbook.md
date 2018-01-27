@@ -73,7 +73,7 @@ You can also add `--help` after any command to see more information
 Remember, you can add `--profile` to any command to specify which environment/account profile to use.
 
 ## Changing Profile/Environment/Account Targets
-`cectl profiles set <profilename>` will set the default profile to the profile indicated, that way, you don't have to add the `--profile` flag to every command when working with a particular account
+`profiles set <profilename>` will set the default profile to the profile indicated, that way, you don't have to add the `--profile` flag to every command when working with a particular account
 
 ## Exporting an Element
 Use the convention `<element_name>.element.json` when exporting.
@@ -120,7 +120,7 @@ $ cectl formulas import mock_endpoint.formula.json
 
 ## Delete a Formula Template
 
-The `cectl formulas delete <formulaId>` command removes a Formula template from the Platform
+The `formulas delete <formulaId>` command removes a Formula template from the Platform
 
 ## Delete a Formula Instance
 
@@ -133,7 +133,7 @@ Use the `resources definition <name>` with the `--json` flag for exporting a res
 
 Use the convention `<cro_name>.cro.json` when exporting.
 
-Example, exporting "myTicket" Common Resource Object (after obtaining the name with `cectl resources list`):
+Example, exporting "myTicket" Common Resource Object (after obtaining the name with `resources list`):
 
 ```
 $ cectl resources definition myTicket --json > myTicket.cro.json
@@ -220,7 +220,7 @@ Example
 ![](https://cl.ly/3Q0932173t1i/Screen%20Recording%202018-01-26%20at%2011.17%20PM.gif)
 
 
-You can still use a bash script that uses a series of cectl commands: [export_all](https://github.com/ghchinoy/cectl/tree/master/scripts). This is an example exporting a particular account:
+You can still use a bash script that uses a series of `cectl` commands: [export_all](https://github.com/ghchinoy/cectl/tree/master/scripts). This is an example exporting a particular account:
 
 ```bash
 $ ./export_all achievers-poc
