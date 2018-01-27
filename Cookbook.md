@@ -204,9 +204,19 @@ Users
 
 ## Exporting All Formulas, Resources
 
-It'd be great if there was a single command within cectl to do this.
+It'd be great if there was a single command within cectl to do this... and now there is!
 
-Until there's a built-in command, use a series of cectl commands, in a bash script, [export_all](https://github.com/ghchinoy/cectl/tree/master/scripts). This is an example exporting a particular account:
+`cectl molecules export` - this exports all the Formulas and Common Resource Objects
+
+* `cectl molecules export resources` - only the Resources
+* `cectl molecules export formulas` - only the Formulas
+
+Example
+
+![](https://cl.ly/3Q0932173t1i/Screen%20Recording%202018-01-26%20at%2011.17%20PM.gif)
+
+
+You can still use a bash script that uses a series of cectl commands: [export_all](https://github.com/ghchinoy/cectl/tree/master/scripts). This is an example exporting a particular account:
 
 ```bash
 $ ./export_all achievers-poc
