@@ -132,8 +132,12 @@ You can trigger a manually triggered Formula with `cectl`
 * Obtain a Formula template's ID via `formulas list`
 * Find a Formula Instance from the list `formulas instances <formulaID>`
 * Trigger a Formula Instance with `formula-instances trigger <formulaInstanceID> [-data <string>]`
+* The result of the above command will be a Formula Instance Execution ID
+* See the result via `executions details <formulaInstanceExecutionID> --json`
 
 Provide an optional JSON body as a string with the optional `-d` or `--data` flag; if left off, the trigger body default to `{}`
+
+Note `--json` is needed on `execution details` as the command outputs the raw json log and has no corresponding text output.
 
 
 ## Exporting a Common Resource Object
