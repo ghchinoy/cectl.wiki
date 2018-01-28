@@ -26,3 +26,7 @@ The `cmd` (in this repository) will do the unmarshaling of the raw bytes, using 
 Implementing the API should be done in the [`ce-go/ce`](https://github.com/ghchinoy/ce-go) repo. Please also add a `_test.go` file or a test method to the existing file. Once implemented and committed, then the API method can be used within this repo.
 
 To use the API in this cli repo, update the dependencies via [`dep`](https://github.com/golang/dep) to keep the external dependencies in sync: `dep ensure -update`
+
+## Changelog
+
+Use [dep-style changelog](https://github.com/golang/dep/blob/master/CHANGELOG.md) as an example for adding to changelog, i.e. refer to issue or pr and categorize addition as a New Feature, Bug Fix, or Improvement
