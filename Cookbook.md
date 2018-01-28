@@ -139,6 +139,15 @@ Provide an optional JSON body as a string with the optional `-d` or `--data` fla
 
 Note `--json` is needed on `execution details` as the command outputs the raw json log and has no corresponding text output.
 
+## Cancel a Formula Instance Execution
+
+Obtain the Formula Execution ID and issue a cancel command via `executions cancel <executionID>`
+
+Example:
+
+```
+EXECID=`cectl formula-instances trigger 199704 --profile apitester -t` && cectl executions cancel $EXECID --profile apitester
+```
 
 ## Exporting a Common Resource Object
 
