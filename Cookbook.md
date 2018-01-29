@@ -74,6 +74,20 @@ Remember, you can add `--profile` to any command to specify which environment/ac
 ## Changing Profile/Environment/Account Targets
 `profiles set <profilename>` will set the default profile to the profile indicated, that way, you don't have to add the `--profile` flag to every command when working with a particular account
 
+## Importing and Exporting
+
+See below for specific examples, but here's a quick table:
+
+| Command           | Import | Export            | Create   | Delete   |
+|-------------------|--------|-------------------|----------|----------|
+| `elements`          | `import` | `export`            | N/A      | (delete) |
+| `formulas`          | `import` | `details --json`    | N/A      | `delete`   |
+| `resources`         | `import` | `definition --json` | add (deprecated)     | `delete`   |
+| `instances`         | N/A    | N/A               | (create) | `delete`   |
+| `formula-instances` | N/A    | N/A               | (create) | `delete`   |
+
+Commands in parentheses don't exist (yet).
+
 ## Exporting an Element
 Use the convention `<element_name>.element.json` when exporting.
 
