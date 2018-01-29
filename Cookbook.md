@@ -256,7 +256,7 @@ Created ./resources with 2 cros
 
 `instances test` will hit the `/ping` endpoint of each Element Instance and report the non-200 status code returning ones, providing the Element Instance ID so that, if one chooses, they may do a `instances delete <id>` to remove the Instance
 
-Reference: [issue](https://github.com/ghchinoy/cectl/issues/1)
+Reference: [issue #1](https://github.com/ghchinoy/cectl/issues/1)
 
 Example
 
