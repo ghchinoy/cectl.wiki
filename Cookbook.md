@@ -242,18 +242,19 @@ Users
   4510 | achievers poc     | salesdemo+achieverspoc@cloud-elements.com | 2018-01-19 | true
 ```
 
-## Exporting All Formulas, Resources
+## Exporting All Formulas, Resources, and Transformations
 
 It'd be great if there was a single command within cectl to do this... and now there is!
 
-`molecules export` - this exports all the Formulas and Common Resource Objects
+`molecules export` - this exports all the Formulas, Common Resource Objects, and Transformations
 
 * `cectl molecules export resources` - only the Resources
 * `cectl molecules export formulas` - only the Formulas
+* `cectl molecules export transformations` - only the Transformations
 
 Example
 
-![](https://cl.ly/3Q0932173t1i/Screen%20Recording%202018-01-26%20at%2011.17%20PM.gif)
+![](https://cl.ly/1z1i270S0c2l/Screen%20Recording%202018-02-03%20at%2007.47%20PM.gif)
 
 
 You can still use a bash script that uses a series of `cectl` commands: [export_all](https://github.com/ghchinoy/cectl/tree/master/scripts). This is an example exporting a particular account:
