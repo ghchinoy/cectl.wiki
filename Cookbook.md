@@ -82,7 +82,8 @@ See below for specific examples, but here's a quick table:
 |-------------------|--------|-------------------|----------|----------|
 | `elements`          | `import` | `export`            | N/A      | (delete) |
 | `formulas`          | `import` | `details --json`    | N/A      | `delete`   |
-| `resources`         | `import` | `definition --json` | add (deprecated)     | `delete`   |
+| `resources`         | `import` | `definition --json` | `add` (deprecated)     | `delete`   |
+| `transformations`   | (`import`, `add`) | | (`delete`) |
 | `instances`         | N/A    | N/A               | (create) | `delete`   |
 | `formula-instances` | N/A    | N/A               | (create) | `delete`   |
 
@@ -188,6 +189,56 @@ The older format `resources add` is deprecated, but still available.
 ## Delete a Common Resource Object
 
 The `resources delete <name>` removes a resource from the Platform
+
+## Transformations & Resources, the different ways to look at them
+
+With no flag, `transformations list` shows brief info about transformations, which is essentially a list of Common Resource Objects:
+
+```
+$ cectl transformations list
+     RESOURCE    |    LEVEL     | # FIELDS
++----------------+--------------+----------+
+  AnotherContact | organization |        8
+  Concessions    | organization |        4
+  common-contact | organization |       11
+  myTicket       | organization |        3
+  v1_resource    | organization |        1
+```
+
+Giving `transformations list` the flag `--with-elements` results in a list that displays the Transformations with their associated **Elements** 
+
+```
+$ cectl transformations list --with-elements
+     RESOURCE    |    LEVEL     | # FIELDS |            ELEMENTS
++----------------+--------------+----------+--------------------------------+
+  AnotherContact | organization |        8 | 0 []
+  Concessions    | organization |        4 | 1 [airportconcessions]
+  common-contact | organization |       11 | 11 [sfdc eloqua
+                 |              |          | shopify marketo closeio
+                 |              |          | dynamicscrmadfs concur marketo
+                 |              |          | dynamicscrmadfs marketo
+                 |              |          | dynamicscrmadfs]
+  myTicket       | organization |        3 | 2 [autotaskhelpdesk
+                 |              |          | servicenowoauth]
+  v1_resource    | organization |        1 | 1 [sfdc]
+```
+
+There's another way to look at Resources, and that's via `resources list`, which will show the **Element Instances** to which the Common Resource Object is mapped
+
+```
+$ cectl resources list
+       NAME      | MAPPED INSTANCES | #  |                  FIELDS
++----------------+------------------+----+------------------------------------------+
+  myTicket       |                0 |  3 |  [short, id, long]
+  Concessions    | 1 [60304]        |  4 |  [name, location, id, airport]
+  v1_resource    | 1 [53496]        |  1 |  [name]
+  common-contact | 2 [61904, 62675] | 11 |  [country, firstName, lastName, city,
+                 |                  |    | phone, street, postalCode, name, id,
+                 |                  |    | state, email]
+  AnotherContact |                0 |  8 |  [address.postalCode, address.city,
+                 |                  |    | address.state, name, address.line1,
+                 |                  |    | client, id, createDate]
+```
 
 ## How many Elements are OAuth ones?
 
