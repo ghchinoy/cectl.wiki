@@ -124,6 +124,13 @@ Example, exporting a "mock endpoint" Formula (after obtaining the Formula ID wit
 $ cectl formulas details 31764 --json > mock_endpoint.formula.json
 ```
 
+## Getting OAI Resource Operations from an OAI (either `elements` or `instances`), using `jq`:
+
+```
+cectl instances docs 59939 | jq -e '..|.operationId? | select (.!=null)'
+```
+
+
 ## Importing a Formula
 
 The following is an example of importing a Formula json into the current account profile.
