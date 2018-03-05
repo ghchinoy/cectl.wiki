@@ -343,3 +343,43 @@ Checking 15 instances
 54992 Azure Data Lake (CE Azure Data Lake Instance) 503 Service Unavailable
 11/15 200
 ```
+
+## List endpoints and methods of OAI with JQ
+
+Although not strictly `cectl`, this is a little jq to dump out all the endpoints and methods per endpoint from an OAI JSON.
+
+The OAI JSON can be obtained, for an Instance, via `cectl instances docs <id>`, or for an Element, `cectl elements docs <id|key>`, then pipe to
+
+```
+jq '.paths | to_entries[] | [.key, (.value | to_entries[] | .key)]' -r
+```
+
+Example:
+
+```
+$ cectl instances docs 67460 --profile staging | jq '.paths | to_entries[] | [.key, (.value | to_entries[] | .key )] | @csv' -r
+
+"/bulk/query","post"
+"/bulk/{id}/cancel","put"
+"/bulk/{id}/errors","get"
+"/bulk/{id}/status","get"
+"/bulk/{id}/{objectName}","get"
+"/bulk/{objectName}","post"
+"/contacts","post","get"
+"/contacts/{id}","patch","get","delete"
+"/incidents","post","get"
+"/incidents/{id}","patch","get","delete"
+"/incidents/{id}/comments","put"
+"/incidents/{incidentId}/comments/{id}","patch","get"
+"/objects","get"
+"/objects/{objectName}/metadata","get"
+"/organizations","post","get"
+"/organizations/{id}","patch","get","delete"
+"/ping","get"
+"/time-entries","post","get"
+"/time-entries/{id}","patch","get","delete"
+"/{objectName}","get","post"
+"/{objectName}/{objectId}","delete","get","patch","put"
+"/{objectName}/{objectId}/{childObjectName}","get","post"
+"/{objectName}/{objectId}/{childObjectName}/{childObjectId}","delete","get","patch","put"
+```
